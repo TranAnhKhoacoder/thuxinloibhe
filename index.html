@@ -430,6 +430,9 @@
     <!-- Canvas 2: Python Parametric Heart Physics Engine -->
     <canvas id="pythonHeartCanvas"></canvas>
 
+    <!-- Hidden Audio Element & Drive Stream Player -->
+    <audio id="bgMusicAudio" loop preload="auto" playsinline></audio>
+
     <!-- Top Left: Python Engine Status & Burst Trigger -->
     <div class="fixed top-3.5 left-3.5 z-40">
         <button id="pythonBurstBtn" onclick="triggerPythonHeartSupernova()" title="Bắn pháo hoa trái tim toán học Python"
@@ -439,16 +442,16 @@
         </button>
     </div>
 
-    <!-- Top Right: Vinyl Music Box Widget (Piano & Wind Chimes) -->
+    <!-- Top Right: Vinyl Music Box Widget (Google Drive Autoplay Music) -->
     <div class="fixed top-3.5 right-3.5 z-40">
-        <button id="musicToggle" onclick="toggleMusicBox()" title="Bật / Tắt Hộp Nhạc Piano & Chuông Gió"
+        <button id="musicToggle" onclick="toggleMusicBox()" title="Bật / Tắt Nhạc Nền"
             class="glass-card pl-2 pr-3.5 py-1.5 rounded-full flex items-center gap-2.5 hover:scale-105 active:scale-95 transition shadow-md">
             <div id="vinylDisc" class="vinyl-disc w-8 h-8 rounded-full flex items-center justify-center relative shrink-0">
                 <div class="w-2 h-2 rounded-full bg-amber-100 border border-rose-500"></div>
             </div>
             <div class="text-left leading-tight">
                 <div class="flex items-center gap-1.5">
-                    <span class="text-[11px] font-extrabold text-rose-800 max-w-[95px] truncate">Hộp Nhạc Yêu 🎶</span>
+                    <span class="text-[11px] font-extrabold text-rose-800 max-w-[95px] truncate">Nhạc Của Bhe 🎶</span>
                     <div id="eqBars" class="flex items-end gap-[2px] h-3.5">
                         <span class="eq-bar"></span>
                         <span class="eq-bar"></span>
@@ -456,13 +459,13 @@
                         <span class="eq-bar"></span>
                     </div>
                 </div>
-                <span id="musicStatus" class="text-[10px] font-semibold text-rose-500 block">Chạm để bật nhạc</span>
+                <span id="musicStatus" class="text-[10px] font-semibold text-rose-500 block">Đang tự động bật...</span>
             </div>
         </button>
     </div>
 
     <!-- Bottom Left: Customize Gear Button -->
-    <button onclick="openCustomizeModal()" title="Tùy chỉnh lời nhắn, ảnh kỷ niệm & voucher"
+    <button onclick="openCustomizeModal()" title="Tùy chỉnh lời nhắn, nhạc nền, ảnh kỷ niệm & voucher"
         class="fixed bottom-4 left-4 z-40 w-10 h-10 rounded-full glass-card flex items-center justify-center text-rose-700 hover:text-rose-900 hover:rotate-90 transition duration-300 shadow-md opacity-85 hover:opacity-100">
         <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
             <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
@@ -569,7 +572,7 @@
                 </h2>
 
                 <!-- Typewriter Text Box + Embedded Romantic Poem -->
-                <div id="letterScrollContainer" class="bg-white/85 rounded-2xl p-4 sm:p-5 border border-rose-200/80 shadow-inner min-h-[195px] max-h-[265px] overflow-y-auto letter-scroll mb-4">
+                <div id="letterScrollContainer" class="bg-white/85 rounded-2xl p-4 sm:p-5 border border-rose-200/80 shadow-inner min-h-[210px] max-h-[290px] overflow-y-auto letter-scroll mb-4">
                     <p id="typewriterText" class="text-sm sm:text-[15px] leading-relaxed text-rose-950/90 whitespace-pre-line font-medium typing-cursor"></p>
 
                     <!-- Sweet 4-line Poem Reveal -->
@@ -625,7 +628,7 @@
                 </h2>
 
                 <p id="pleadSubtitle" class="text-sm text-rose-950/80 font-semibold min-h-[24px] mb-6 transition-all">
-                    Hứa từ nay sẽ ngoan, cưng chiều và thương bé nhất trên đời!
+                    Hứa từ nay sẽ tự giác, giữ gìn vệ sinh sạch sẽ và thương bé nhất trên đời!
                 </p>
 
                 <!-- Buttons Area -->
@@ -771,7 +774,7 @@
         <div class="bg-white rounded-3xl max-w-md w-full p-5 sm:p-6 shadow-2xl border border-rose-200 max-h-[90vh] overflow-y-auto letter-scroll">
             <div class="flex items-center justify-between mb-4">
                 <h3 class="font-extrabold text-lg text-rose-800 flex items-center gap-2">
-                    <span>⚙️ Tùy chỉnh thư & ảnh kỷ niệm</span>
+                    <span>⚙️ Tùy chỉnh thư, nhạc & ảnh kỷ niệm</span>
                 </h3>
                 <button onclick="closeCustomizeModal()" class="text-gray-400 hover:text-gray-600 text-2xl font-bold px-2">&times;</button>
             </div>
@@ -792,7 +795,7 @@
 
                 <div>
                     <label class="block text-xs font-bold text-gray-600 mb-1">Nội dung bức thư xin lỗi</label>
-                    <textarea id="inputMessage" rows="4"
+                    <textarea id="inputMessage" rows="5"
                         class="w-full px-3 py-2 rounded-xl border border-rose-200 text-sm focus:outline-none focus:border-rose-600 leading-relaxed"></textarea>
                 </div>
 
@@ -809,10 +812,15 @@
                 </div>
 
                 <div>
+                    <label class="block text-xs font-bold text-gray-600 mb-1">Link nhạc Google Drive hoặc file MP3</label>
+                    <input id="inputDriveAudioUrl" type="text" placeholder="VD: https://drive.google.com/file/d/16EHF5XEYAPqgzhs4PlNFgnK4j4uex9Xg/view"
+                        class="w-full px-3 py-2 rounded-xl border border-rose-200 text-xs focus:outline-none focus:border-rose-600">
+                </div>
+
+                <div>
                     <label class="block text-xs font-bold text-gray-600 mb-1">Link ảnh Google Drive hoặc URL ảnh</label>
                     <input id="inputDrivePhotoUrl" type="text" placeholder="VD: https://drive.google.com/file/d/18iFCOCoblDS0SoWwnfrg_0-k_Hwwpwpd/view"
                         class="w-full px-3 py-2 rounded-xl border border-rose-200 text-xs focus:outline-none focus:border-rose-600">
-                    <p class="text-[10px] text-gray-400 mt-1">Hỗ trợ link chia sẻ Google Drive, ID file Drive hoặc link ảnh trực tiếp.</p>
                 </div>
 
                 <div>
@@ -846,21 +854,23 @@
         /* =================================================================
            1. DEFAULT DATA & STATE
            ================================================================= */
-        const DEFAULT_DRIVE_ID = "18iFCOCoblDS0SoWwnfrg_0-k_Hwwpwpd";
+        const DEFAULT_PHOTO_DRIVE_ID = "18iFCOCoblDS0SoWwnfrg_0-k_Hwwpwpd";
+        const DEFAULT_AUDIO_DRIVE_ID = "16EHF5XEYAPqgzhs4PlNFgnK4j4uex9Xg";
 
         const defaultData = {
-            recipient: "bhe",
+            recipient: "Bhe",
             sender: "anh",
-            message: `Hôm nay anh biết mình đã làm bhe buồn và giận nhiều lắm...\n\nAnh thật sự xin lỗi vì sự vô tâm và những lúc chưa đủ tinh tế để hiểu cảm xúc của bé. Nhìn bhe im lặng hay buồn bã, lòng anh cũng chẳng vui chút nào.\n\nAnh hứa từ nay sẽ lắng nghe bhe nhiều hơn, nhẹ nhàng hơn và không bao giờ để bé phải chịu ấm ức như vậy nữa đâu! 💕`,
+            message: `Bhe à, anh biết Bhe đang giận anh và anh cũng hiểu vì sao em lại buồn và khó chịu như vậy. Những chuyện như ở dơ, không chịu giữ gìn vệ sinh cá nhân, đến cả việc đánh răng mà em cũng phải nhắc anh nhiều lần nhưng anh vẫn không chịu sửa đổi. Anh biết điều đó khiến em mệt mỏi và cảm thấy lời nói của mình không được anh để tâm.\n\nAnh xin lỗi Bhe vì đã vô tâm và thiếu tự giác, để em phải nhắc đi nhắc lại những chuyện đáng lẽ anh phải tự biết làm. Anh hiểu em nhắc anh không phải để trách móc hay làm khó anh, mà vì em quan tâm, muốn anh tốt hơn và biết chăm sóc bản thân hơn.\n\nAnh cũng biết không chỉ có chuyện này mà còn nhiều điều khác anh đã làm khiến Bhe buồn và bực mình. Anh không muốn cứ mỗi lần em giận thì anh lại xin lỗi, rồi sau đó mọi chuyện vẫn đâu vào đấy. Anh muốn bản thân thật sự thay đổi, bắt đầu từ những điều nhỏ nhất để em không phải phiền lòng và nhắc nhở anh nữa.\n\nAnh không mong Bhe hết giận ngay lập tức, chỉ mong em biết là anh thật sự nhận ra lỗi của mình. Anh xin lỗi vì đã không lắng nghe em sớm hơn. Anh thương Bhe và sẽ cố gắng sửa đổi bằng hành động chứ không chỉ bằng lời nói. ❤️`,
             poem: `Trời xanh mây trắng nắng vàng,\nAnh sai anh nhận, đừng nàng giận lâu.\nThương bhe chẳng dám cãi đâu,\nChỉ mong bé cười hết sầu bên anh! ❤️`,
             vouchers: [
+                "🪥 Tự giác vệ sinh cá nhân & đánh răng đúng giờ 100% • 0 VND",
                 "🍽️ Bữa tối lãng mạn • 0 VND",
                 "📸 Tour chụp hình xinh lung linh • 0 VND",
-                "🫂 Cái ôm bất tận & dỗ dành vô điều kiện • 0 VND",
-                "👑 Nghe lời bhe vô điều kiện suốt cả tuần • 0 VND"
+                "🫂 Cái ôm bất tận & dỗ dành vô điều kiện • 0 VND"
             ],
-            drivePhotoInput: `https://drive.google.com/file/d/${DEFAULT_DRIVE_ID}/view?usp=sharing`,
-            photoCaption: "Mã đơn hàng: SORRYBHE24-1008 • Yêu bhe nhất! 💖"
+            driveAudioInput: `https://drive.google.com/file/d/${DEFAULT_AUDIO_DRIVE_ID}/view?usp=sharing`,
+            drivePhotoInput: `https://drive.google.com/file/d/${DEFAULT_PHOTO_DRIVE_ID}/view?usp=sharing`,
+            photoCaption: "Mã đơn hàng: SORRYBHE24-1008 • Yêu Bhe nhất! 💖"
         };
 
         let appData = { ...defaultData, vouchers: [...defaultData.vouchers] };
@@ -873,24 +883,22 @@
         let driveFallbackStage = 0;
 
         /* =================================================================
-           2. GOOGLE DRIVE IMAGE RESOLVER & FALLBACK HANDLER
+           2. GOOGLE DRIVE EXTRACTOR (IMAGE & AUDIO)
            ================================================================= */
         function extractDriveId(input) {
-            if (!input) return DEFAULT_DRIVE_ID;
+            if (!input) return null;
             const trimmed = input.trim();
-            // Match /d/FILE_ID or id=FILE_ID
             const matchPath = trimmed.match(/\/d\/([a-zA-Z0-9_-]{15,})/);
             if (matchPath) return matchPath[1];
             const matchQuery = trimmed.match(/[?&]id=([a-zA-Z0-9_-]{15,})/);
             if (matchQuery) return matchQuery[1];
-            // If raw ID string
             if (/^[a-zA-Z0-9_-]{15,}$/.test(trimmed)) return trimmed;
             return null;
         }
 
         function resolvePhotoUrls(input) {
-            const driveId = extractDriveId(input);
-            if (driveId) {
+            const driveId = extractDriveId(input) || DEFAULT_PHOTO_DRIVE_ID;
+            if (extractDriveId(input)) {
                 return {
                     primary: `https://drive.google.com/thumbnail?id=${driveId}&sz=w1200`,
                     secondary: `https://lh3.googleusercontent.com/d/${driveId}=w1200`,
@@ -902,6 +910,17 @@
                 secondary: `https://placehold.co/960x600/fbe4d8/881337?text=Th%E1%BA%BB+%C4%90%E1%BA%B7c+Quy%E1%BB%81n+VIP+%E2%9D%A4%EF%B8%8F`,
                 tertiary: `https://placehold.co/960x600/fbe4d8/881337?text=Th%E1%BA%BB+%C4%90%E1%BA%B7c+Quy%E1%BB%81n+VIP+%E2%9D%A4%EF%B8%8F`
             };
+        }
+
+        function resolveAudioUrls(input) {
+            const driveId = extractDriveId(input);
+            if (driveId) {
+                return [
+                    `https://docs.google.com/uc?export=open&id=${driveId}`,
+                    `https://drive.google.com/uc?export=download&id=${driveId}`
+                ];
+            }
+            return [input.trim()];
         }
 
         function updateKeepsakePhoto(sourceInput) {
@@ -1040,8 +1059,6 @@
 
         /* =================================================================
            4. PYTHON (PYODIDE) PARAMETRIC HEART PHYSICS ENGINE
-              x = 16 sin^3(t)
-              y = 13 cos(t) - 5 cos(2t) - 2 cos(3t) - cos(4t)
            ================================================================= */
         const pythonHeartCanvas = document.getElementById('pythonHeartCanvas');
         const pyCtx = pythonHeartCanvas.getContext('2d');
@@ -1060,7 +1077,6 @@ class ParametricHeartEngine:
     def spawn_parametric_heart(self, cx, cy, scale=1.0, count=56):
         for i in range(count):
             t = (2.0 * math.pi * i) / count
-            # Parametric Heart Equations
             hx = 16.0 * (math.sin(t) ** 3)
             hy = -(13.0 * math.cos(t) - 5.0 * math.cos(2.0 * t) - 2.0 * math.cos(3.0 * t) - math.cos(4.0 * t))
             speed = (0.14 + random.uniform(0.02, 0.08)) * scale
@@ -1098,7 +1114,7 @@ class ParametricHeartEngine:
             p["x"] += p["vx"]
             p["y"] += p["vy"]
             p["vx"] *= 0.965
-            p["vy"] = p["vy"] * 0.965 + 0.035  # gentle gravity & air drag
+            p["vy"] = p["vy"] * 0.965 + 0.035
             p["life"] -= p["decay"]
             if p["life"] > 0:
                 alive.append(p)
@@ -1118,7 +1134,6 @@ engine = ParametricHeartEngine()
                     pyPhysicsReady = true;
                     dot.className = 'w-2.5 h-2.5 rounded-full bg-emerald-500 shadow-[0_0_8px_#10b981]';
                     label.textContent = 'Python Heart 🐍';
-                    // Opening parametric heart burst
                     spawnParametricHeart(window.innerWidth / 2, window.innerHeight * 0.42, 1.25, 64);
                 }
             } catch (err) {
@@ -1132,7 +1147,6 @@ engine = ParametricHeartEngine()
                 pyodideInstance.runPython(`engine.spawn_parametric_heart(${cx}, ${cy}, ${scale}, ${count})`);
                 return;
             }
-            // Instant JS parametric heart fallback while Pyodide warms up
             const palette = ['#be123c', '#e11d48', '#e6a496', '#f59e0b', '#fff1f2'];
             for (let i = 0; i < count; i++) {
                 const t = (2 * Math.PI * i) / count;
@@ -1271,109 +1285,121 @@ engine = ParametricHeartEngine()
         }
 
         /* =================================================================
-           5. WEB AUDIO API: ROMANTIC PIANO & WIND CHIMES MUSIC BOX
+           5. GOOGLE DRIVE BACKGROUND MUSIC PLAYER (AUTOPLAY + FALLBACK)
            ================================================================= */
-        let audioCtx = null;
+        const bgAudio = document.getElementById('bgMusicAudio');
+        let audioUrls = [];
+        let audioSourceIndex = 0;
         let isMusicPlaying = false;
-        let melodyInterval = null;
-        let noteStep = 0;
+        let userManuallyPaused = false;
+        let audioCtx = null;
 
-        // Sweet romantic arpeggio melody (Fmaj7 -> G6 -> Em7 -> Am7)
-        const musicBoxNotes = [
-            349.23, 440.00, 523.25, 659.25, // Fmaj7
-            392.00, 493.88, 587.33, 659.25, // G6
-            329.63, 493.88, 587.33, 783.99, // Em7
-            440.00, 523.25, 659.25, 880.00  // Am7
-        ];
+        function setMusicUIState(playing, customStatus) {
+            isMusicPlaying = playing;
+            const disc = document.getElementById('vinylDisc');
+            const eq = document.getElementById('eqBars');
+            const status = document.getElementById('musicStatus');
 
-        function ensureAudioContext() {
-            if (!audioCtx) {
-                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-            }
-            if (audioCtx.state === 'suspended') {
-                audioCtx.resume();
+            if (playing) {
+                disc.classList.add('playing');
+                eq.classList.add('playing-eq');
+                status.textContent = customStatus || 'Đang phát du dương';
+            } else {
+                disc.classList.remove('playing');
+                eq.classList.remove('playing-eq');
+                status.textContent = customStatus || 'Chạm để phát nhạc';
             }
         }
 
-        function playMusicBoxNote(freq) {
-            try {
-                ensureAudioContext();
-                const now = audioCtx.currentTime;
+        function setupDriveAudio(inputUrl) {
+            audioUrls = resolveAudioUrls(inputUrl || appData.driveAudioInput);
+            audioSourceIndex = 0;
+            bgAudio.src = audioUrls[0];
+            bgAudio.volume = 0.85;
+            bgAudio.load();
+        }
 
-                // Soft Piano Fundamental
-                const osc = audioCtx.createOscillator();
-                const gain = audioCtx.createGain();
-                osc.type = 'sine';
-                osc.frequency.setValueAtTime(freq, now);
+        bgAudio.addEventListener('error', () => {
+            if (audioSourceIndex + 1 < audioUrls.length) {
+                audioSourceIndex++;
+                bgAudio.src = audioUrls[audioSourceIndex];
+                bgAudio.load();
+                if (!userManuallyPaused) {
+                    attemptAutoplayMusic();
+                }
+            }
+        });
 
-                gain.gain.setValueAtTime(0.001, now);
-                gain.gain.linearRampToValueAtTime(0.055, now + 0.04);
-                gain.gain.exponentialRampToValueAtTime(0.0008, now + 1.4);
+        bgAudio.addEventListener('playing', () => {
+            setMusicUIState(true, 'Đang phát nhạc nền');
+        });
 
-                osc.connect(gain);
-                gain.connect(audioCtx.destination);
-                osc.start(now);
-                osc.stop(now + 1.45);
+        bgAudio.addEventListener('pause', () => {
+            if (userManuallyPaused) {
+                setMusicUIState(false, 'Đang tạm dừng');
+            }
+        });
 
-                // Delicate Wind Chime Harmonic Overtones
-                const chime = audioCtx.createOscillator();
-                const chimeGain = audioCtx.createGain();
-                chime.type = 'triangle';
-                chime.frequency.setValueAtTime(freq * 2, now);
-
-                chimeGain.gain.setValueAtTime(0.001, now);
-                chimeGain.gain.linearRampToValueAtTime(0.015, now + 0.02);
-                chimeGain.gain.exponentialRampToValueAtTime(0.0005, now + 0.9);
-
-                chime.connect(chimeGain);
-                chimeGain.connect(audioCtx.destination);
-                chime.start(now);
-                chime.stop(now + 0.95);
-            } catch (e) {}
+        function attemptAutoplayMusic() {
+            if (userManuallyPaused || !bgAudio.paused) return;
+            const playPromise = bgAudio.play();
+            if (playPromise !== undefined) {
+                playPromise.then(() => {
+                    setMusicUIState(true, 'Đang phát nhạc nền');
+                }).catch(() => {
+                    setMusicUIState(false, 'Chạm màn hình để nghe');
+                });
+            }
         }
 
         function startMusicBox() {
-            if (isMusicPlaying) return;
-            isMusicPlaying = true;
-            document.getElementById('vinylDisc').classList.add('playing');
-            document.getElementById('eqBars').classList.add('playing-eq');
-            document.getElementById('musicStatus').textContent = 'Đang phát du dương';
-
-            playMusicBoxNote(musicBoxNotes[noteStep % musicBoxNotes.length]);
-            noteStep++;
-            melodyInterval = setInterval(() => {
-                if (!isMusicPlaying) return;
-                playMusicBoxNote(musicBoxNotes[noteStep % musicBoxNotes.length]);
-                noteStep++;
-            }, 520);
+            userManuallyPaused = false;
+            attemptAutoplayMusic();
         }
 
         function stopMusicBox() {
-            isMusicPlaying = false;
-            clearInterval(melodyInterval);
-            document.getElementById('vinylDisc').classList.remove('playing');
-            document.getElementById('eqBars').classList.remove('playing-eq');
-            document.getElementById('musicStatus').textContent = 'Đang tạm dừng';
+            userManuallyPaused = true;
+            bgAudio.pause();
+            setMusicUIState(false, 'Đang tạm dừng');
         }
 
         function toggleMusicBox() {
-            if (isMusicPlaying) {
+            if (!bgAudio.paused) {
                 stopMusicBox();
             } else {
                 startMusicBox();
             }
         }
 
+        // Auto-unlock audio on very first user interaction if browser blocked initial autoplay
+        function unlockAudioOnGesture() {
+            if (!userManuallyPaused && bgAudio.paused) {
+                attemptAutoplayMusic();
+            }
+            if (!bgAudio.paused) {
+                ['click', 'touchstart', 'pointerdown', 'keydown'].forEach(evt => {
+                    document.removeEventListener(evt, unlockAudioOnGesture);
+                });
+            }
+        }
+
+        ['click', 'touchstart', 'pointerdown', 'keydown'].forEach(evt => {
+            document.addEventListener(evt, unlockAudioOnGesture, { passive: true });
+        });
+
         function playUiChime() {
             try {
-                ensureAudioContext();
+                if (!audioCtx) {
+                    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                }
+                if (audioCtx.state === 'suspended') audioCtx.resume();
                 const now = audioCtx.currentTime;
                 const osc = audioCtx.createOscillator();
                 const gain = audioCtx.createGain();
                 osc.type = 'triangle';
                 osc.frequency.setValueAtTime(440, now);
                 osc.frequency.exponentialRampToValueAtTime(880, now + 0.14);
-                gain.gain.setValueAtTime(0.09, now);
+                gain.gain.setValueAtTime(0.08, now);
                 gain.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
                 osc.connect(gain);
                 gain.connect(audioCtx.destination);
@@ -1432,7 +1458,9 @@ engine = ParametricHeartEngine()
             btn.disabled = true;
             btn.innerHTML = '<span>Đang mở bức thư... ✨</span>';
 
-            startMusicBox();
+            if (!userManuallyPaused) {
+                attemptAutoplayMusic();
+            }
 
             setTimeout(() => {
                 switchScreen('screen1', 'screen2');
@@ -1462,7 +1490,7 @@ engine = ParametricHeartEngine()
                 } else {
                     finishTypewriter();
                 }
-            }, 26);
+            }, 22);
         }
 
         function skipTypewriter() {
@@ -1507,12 +1535,12 @@ engine = ParametricHeartEngine()
                 `${r} ơi nghĩ lại đi màaa 👉👈`,
                 `Nút này bị hỏng rồi không bấm được đâu! 🙈`,
                 `Bấm nút đỏ Ruby bên cạnh đi mà 💖`,
-                `Cho ${s} cơ hội chuộc lỗi nha ${r} ơi 😭`,
+                `Cho ${s} cơ hội sửa đổi bằng hành động nha ${r} ơi 😭`,
                 `Đừng giận nữa mà... thương ${s} đi 💕`,
                 `Bấm nút này là ${s} khóc thật đó huhu 😢`,
                 `Năn nỉ ${r} luôn đó, tha lỗi nha! ✨`,
                 `${r} cười lên xinh hơn giận nhiều lắm 🥰`,
-                `Hết giận nha, ${s} dẫn đi ăn ngon liền 🍽️`
+                `Hết giận nha, ${s} hứa tự giác ngoan liền 🪥❤️`
             ];
         }
 
@@ -1564,7 +1592,7 @@ engine = ParametricHeartEngine()
             container.innerHTML = '';
             selectedVouchers.clear();
 
-            const tags = ['Miễn phí 100%', 'Bao no nê', 'Đặc quyền VIP', 'Vô điều kiện', 'Ưu tiên số 1'];
+            const tags = ['Cam kết 100%', 'Miễn phí 100%', 'Đặc quyền VIP', 'Vô điều kiện', 'Ưu tiên số 1'];
 
             appData.vouchers.forEach((vText, idx) => {
                 const tag = tags[idx % tags.length];
@@ -1660,7 +1688,7 @@ engine = ParametricHeartEngine()
             const receiptText = `💌 BILL THANH TOÁN & THẺ ĐẶC QUYỀN VIP 💌\n` +
                 `Mã Đơn Hàng: SORRYBHE24-1008\n` +
                 `${appData.recipient.toUpperCase()} đã chính thức đồng ý tha thứ cho ${appData.sender}! ❤️\n\n` +
-                `🎁 Danh sách quà tặng (Tổng: 0 VND):\n${items}\n\n` +
+                `🎁 Danh sách cam kết & quà tặng (Tổng: 0 VND):\n${items}\n\n` +
                 `Đóng dấu lúc: ${new Date().toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' })} ✨`;
 
             const textArea = document.createElement('textarea');
@@ -1697,6 +1725,7 @@ engine = ParametricHeartEngine()
             document.getElementById('inputMessage').value = appData.message;
             document.getElementById('inputPoem').value = appData.poem;
             document.getElementById('inputVouchers').value = appData.vouchers.join('\n');
+            document.getElementById('inputDriveAudioUrl').value = appData.driveAudioInput;
             document.getElementById('inputDrivePhotoUrl').value = appData.drivePhotoInput;
             document.getElementById('inputPhotoCaption').value = appData.photoCaption;
 
@@ -1717,6 +1746,7 @@ engine = ParametricHeartEngine()
             document.getElementById('inputMessage').value = defaultData.message;
             document.getElementById('inputPoem').value = defaultData.poem;
             document.getElementById('inputVouchers').value = defaultData.vouchers.join('\n');
+            document.getElementById('inputDriveAudioUrl').value = defaultData.driveAudioInput;
             document.getElementById('inputDrivePhotoUrl').value = defaultData.drivePhotoInput;
             document.getElementById('inputPhotoCaption').value = defaultData.photoCaption;
         }
@@ -1730,6 +1760,7 @@ engine = ParametricHeartEngine()
                 .split('\n')
                 .map(line => line.trim())
                 .filter(Boolean);
+            const newDriveAudio = document.getElementById('inputDriveAudioUrl').value.trim() || defaultData.driveAudioInput;
             const newDrivePhoto = document.getElementById('inputDrivePhotoUrl').value.trim() || defaultData.drivePhotoInput;
             const newCaption = document.getElementById('inputPhotoCaption').value.trim() || defaultData.photoCaption;
 
@@ -1739,11 +1770,14 @@ engine = ParametricHeartEngine()
                 message: newMessage,
                 poem: newPoem,
                 vouchers: rawVouchers.length > 0 ? rawVouchers : [...defaultData.vouchers],
+                driveAudioInput: newDriveAudio,
                 drivePhotoInput: newDrivePhoto,
                 photoCaption: newCaption
             };
 
             applyPersonalization();
+            setupDriveAudio(appData.driveAudioInput);
+            if (!userManuallyPaused) attemptAutoplayMusic();
             updateKeepsakePhoto(appData.drivePhotoInput);
             closeCustomizeModal();
 
@@ -1800,6 +1834,10 @@ engine = ParametricHeartEngine()
             renderPythonHeartParticles();
             applyPersonalization();
             updateKeepsakePhoto(appData.drivePhotoInput);
+
+            // Load & Autoplay Google Drive Background Music
+            setupDriveAudio(appData.driveAudioInput);
+            attemptAutoplayMusic();
 
             // Immediate opening heart burst + Python Pyodide startup + 2.4s auto-open
             spawnParametricHeart(window.innerWidth / 2, window.innerHeight * 0.42, 1.15, 56);
